@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: whitesmoke;
+  color: black;
+}
+
+.container { max-width: 1000px; margin: 0 auto; padding: 20px 16px; }
+h1 { text-align: center; }
+
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.summary-box {
+  background: white; border: 1px solid lightgray; border-radius: 10px;
+  padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 4px;
+}
+.summary-number { font-size: 2rem; font-weight: bold; color: blue; }
+
+.layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+
+.card { background: white; border: 1px solid lightgray; border-radius: 10px; padding: 16px; }
+
+.form { display: flex; flex-direction: column; gap: 8px; }
+input, textarea, select {
+  width: 100%; padding: 10px; border: 1px solid gray; border-radius: 6px; font: inherit;
+}
+.error { color: red; margin: 0; }
+
+.btn { padding: 10px 14px; border: none; border-radius: 6px; cursor: pointer; font: inherit; }
+.btn-primary { background: blue; color: white; }
+.btn-danger { background: red; color: white; }
+
+.filters { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.filter-btn { background: lightgray; color: black; }
+.filter-btn.active { background: blue; color: white; }
+
+.task-list { display: flex; flex-direction: column; gap: 12px; }
+.task-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.task h3 { margin: 0; }
+.task.done h3 { text-decoration: line-through; color: gray; }
+.task-desc, .task-status { margin: 8px 0; }
+.task-desc { color: dimgray; }
+.task-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: bold; }
+.priority-low { background: green; color: white; }
+.priority-medium { background: orange; color: black; }
+.priority-high { background:red; color: white; }
+
+.empty { text-align: center; padding: 30px; background: white; border-radius: 10px; color: gray; }
+
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .summary-number { font-size: 1.5rem; }
+  .task-actions .btn { flex: 1; }
+}
